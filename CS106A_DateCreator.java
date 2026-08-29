@@ -9,12 +9,28 @@
  */
 
 import acm.program.*;
+import java.util.*;
 
 public class CS106A_DateCreator extends ConsoleProgram
 {
+	/** Named constants */
+	private static final String SENTINEL = "exit";
+	private static final String 
+	DELIMITERS = "!@#$%^&*()_-+={[}]:;\"'<,>.?/~`/\\ ";
+	
+	
 	public void run()
 	{
-		//
+		//in while loop...(w sentinel
+		//read date input from user
+		//check format (i.e. check for DD,MM,YYYY; delimiters 
+		//...don't matter, reject if wrong then redo loop
+		
+		//OR...
+		
+		//tokenize it in whatever format
+		//println(send input to createDateString())
+		
 	}
 	
 	
@@ -22,4 +38,7 @@ public class CS106A_DateCreator extends ConsoleProgram
 	{
 		return "";
 	}
+	
+	/** Instance Variables */
+	private static StringTokenizer tokenizer;
 }
