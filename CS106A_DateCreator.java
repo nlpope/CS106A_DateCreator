@@ -21,16 +21,46 @@ public class CS106A_DateCreator extends ConsoleProgram
 	
 	public void run()
 	{
-		//in while loop...(w sentinel
-		//read date input from user
 		//check format (i.e. check for DD,MM,YYYY; delimiters 
 		//...don't matter, reject if wrong then redo loop
-		
-		//OR...
-		
-		//tokenize it in whatever format
+		//tokenize the userinput
 		//println(send input to createDateString())
+		while (true){
+			userInput = readLine("Enter a date. You may choose whatever separators, " +
+			"you'd like, but you MUST enter the digits in MM,DD, and YYYY format: ");
+	
+			if (userInput.equals(SENTINEL)) {
+				println("Goodbye! Have a beautiful time!");
+				break;
+			}
+			//IM A BIT CONFUSED ON WHERE TO TOKENIZE THE STRING
+			//..AND WHERE/HOW TO CHECK THE TOKEN FOR THE MMDDYYY FORMAT
+			//...LENGTH()== 2?
+			println(createDateString(userInput));
+			
+			tokenizedStr = tokenizeString(userInput);
+			if (checkUserInput(userInput)) {
+				
+				createDateString(userInput);
+			}
+		}
 		
+	}
+	
+	
+	private Boolean checkUserInput(String input)
+	{
+		return true;
+	}
+	
+	
+	private void tokenizeString(String input)
+	{
+		tokenizedString = new StringTokenizer(
+				input, 
+				DELIMITERS, 
+				true
+		);
 	}
 	
 	
@@ -40,5 +70,9 @@ public class CS106A_DateCreator extends ConsoleProgram
 	}
 	
 	/** Instance Variables */
-	private static StringTokenizer tokenizer;
+	private static StringTokenizer tokenizedString;
+	private String month;
+	private String date;
+	private String year;
+	private String userInput;
 }
