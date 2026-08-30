@@ -26,7 +26,7 @@ public class CS106A_DateCreator extends ConsoleProgram
 		//tokenize the userinput
 		//println(send input to createDateString())
 		introduceApp();
-		pause(3000);
+		//pause(3000);
 		takeUserInput();
 	}
 	
@@ -53,7 +53,7 @@ public class CS106A_DateCreator extends ConsoleProgram
 	
 			StringTokenizer tokenizedString = tokenizeString(userInput);
 			if (isCorrectFormat(tokenizedString)){
-				println(createDateString(tokenizedString));
+				createDateString(tokenizedString);
 			} else { 
 				println("incorrect format. Expected MMDDYYYY though " +
 						"separators are your choice. Please try again.");
@@ -69,44 +69,60 @@ public class CS106A_DateCreator extends ConsoleProgram
 		StringTokenizer tokenizedStr = new StringTokenizer(
 				userInput, DELIMITERS, false		
 		);
+		
 		return tokenizedStr;
 	}
 	
 	
 	private boolean isCorrectFormat(StringTokenizer tokenizedStr)
 	{
-		int i = 0;
 		while (tokenizedStr.hasMoreTokens()){
-			String token = tokenizedStr.nextToken();
-			if ((i == 1 || i == 2) && token.length() != 2 ) return false;
-			if(i == 3 && token.length() != 4) return false;
-			i++;
+			String currentToken = tokenizedStr.nextToken();
+			println("currenttoken = " + currentToken);
+			try { 
+				Integer.parseInt(currentToken);
+			} catch (NumberFormatException e) { 
+				return false;
+			}
+			
+			if ((tokenizedStr.countTokens() == 3
+					|| tokenizedStr.countTokens() == 2)
+					&& currentToken.length() != 2) return false;
+			if (tokenizedStr.countTokens() == 1 
+					&& currentToken.length() != 4) {
+				println("currentoken length() = " + currentToken.length());
+				return false;
+			}
 		}
 		return true;
 	}
 	
 	
-	private String createDateString(StringTokenizer tokenizedDate)
+	private void createDateString(StringTokenizer tokenizedDate)
 	{
-		String finalDate = "";
 		while (tokenizedDate.hasMoreTokens()){
-			String token = tokenizedDate.nextToken();
-			if (tokenizedDate.countTokens() == 1) {
-				token = determineMonth(tokenizedDate.toString());
+			String currentToken = tokenizedDate.nextToken();
+			if (tokenizedDate.countTokens() == 3){ 
+				finalDateStr += currentToken + "-";
+			} else if (tokenizedDate.countTokens() == 2) {
+				finalDateStr = determineMonth(currentToken) + "-";
 			} else { 
-				token = tokenizedDate.toString();
+				finalDateStr += currentToken.substring(2);
 			}
-			finalDate += token;
 		}
-		return finalDate;
 	}
 	
 	
 	private String determineMonth(String m)
 	{
-		return "";
+		int i = Integer.parseInt(m);
+		Month month = Month.fromValue(i);
+		return month.toString();
 	}
 	
 	/** Instance Variables */
-
+	String day;
+	String month;
+	String year;
+	String finalDateStr;
 }
