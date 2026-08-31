@@ -53,6 +53,7 @@ public class CS106A_DateCreator extends ConsoleProgram
 	
 			StringTokenizer tokenizedString = tokenizeString(userInput);
 			if (isCorrectFormat(tokenizedString)){
+				println("correct format");
 				createDateString(tokenizedString);
 			} else { 
 				println("incorrect format. Expected MMDDYYYY though " +
@@ -77,22 +78,31 @@ public class CS106A_DateCreator extends ConsoleProgram
 	private boolean isCorrectFormat(StringTokenizer tokenizedStr)
 	{
 		while (tokenizedStr.hasMoreTokens()){
+			
 			String currentToken = tokenizedStr.nextToken();
 			println("currenttoken = " + currentToken);
+			
 			try { 
 				Integer.parseInt(currentToken);
 			} catch (NumberFormatException e) { 
 				return false;
 			}
+			/**
+			if (tokenizedStr.countTokens() == 2) println("3");
+			if (tokenizedStr.countTokens() == 1) println("2");
+			if (tokenizedStr.countTokens() == 0) println("1");
+			**/
 			
-			if ((tokenizedStr.countTokens() == 3
-					|| tokenizedStr.countTokens() == 2)
+			
+			
+			
+			if ((tokenizedStr.countTokens() == 2
+					|| tokenizedStr.countTokens() == 1)
 					&& currentToken.length() != 2) return false;
-			if (tokenizedStr.countTokens() == 1 
-					&& currentToken.length() != 4) {
-				println("currentoken length() = " + currentToken.length());
-				return false;
-			}
+		
+			if (tokenizedStr.countTokens() == 0 
+					&& currentToken.length() != 4) return false;
+			
 		}
 		return true;
 	}
@@ -121,8 +131,5 @@ public class CS106A_DateCreator extends ConsoleProgram
 	}
 	
 	/** Instance Variables */
-	String day;
-	String month;
-	String year;
 	String finalDateStr;
 }
