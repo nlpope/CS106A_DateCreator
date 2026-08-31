@@ -21,8 +21,6 @@ public class CS106A_DateCreator extends ConsoleProgram
 	
 	public void run()
 	{
-		//check format (i.e. check for DD,MM,YYYY; delimiters 
-		//...don't matter, reject if wrong then redo loop
 		//tokenize the userinput
 		//println(send input to createDateString())
 		introduceApp();
@@ -53,8 +51,7 @@ public class CS106A_DateCreator extends ConsoleProgram
 	
 			StringTokenizer tokenizedString = tokenizeString(userInput);
 			if (isCorrectFormat(tokenizedString)){
-				println("correct format");
-				createDateString(tokenizedString);
+				println(createDateString(day, month, year));
 			} else { 
 				println("incorrect format. Expected MMDDYYYY though " +
 						"separators are your choice. Please try again.");
@@ -77,6 +74,11 @@ public class CS106A_DateCreator extends ConsoleProgram
 	
 	private boolean isCorrectFormat(StringTokenizer tokenizedStr)
 	{
+		/**
+		 * .hasMoreTokens()/.nextToken() is a one shot thing.
+		 * if you want to repeat the process elsewhere, another
+		 * instance of a token w delimiters must be created.
+		 * */
 		while (tokenizedStr.hasMoreTokens()){
 			
 			String currentToken = tokenizedStr.nextToken();
@@ -87,14 +89,6 @@ public class CS106A_DateCreator extends ConsoleProgram
 			} catch (NumberFormatException e) { 
 				return false;
 			}
-			/**
-			if (tokenizedStr.countTokens() == 2) println("3");
-			if (tokenizedStr.countTokens() == 1) println("2");
-			if (tokenizedStr.countTokens() == 0) println("1");
-			**/
-			
-			
-			
 			
 			if ((tokenizedStr.countTokens() == 2
 					|| tokenizedStr.countTokens() == 1)
@@ -103,24 +97,38 @@ public class CS106A_DateCreator extends ConsoleProgram
 			if (tokenizedStr.countTokens() == 0 
 					&& currentToken.length() != 4) return false;
 			
+			switch (tokenizedStr.countTokens()){
+			case 2:
+				day = currentToken;
+				break;
+			case 1:
+				month = currentToken;
+				break;
+			case 0:
+				year = currentToken;
+				break;
+			default:
+				break;
+			}
+			
 		}
 		return true;
 	}
 	
 	
-	private void createDateString(StringTokenizer tokenizedDate)
+
+	
+	
+	private String createDateString(String d, String m, String y)
 	{
-		while (tokenizedDate.hasMoreTokens()){
-			String currentToken = tokenizedDate.nextToken();
-			if (tokenizedDate.countTokens() == 3){ 
-				finalDateStr += currentToken + "-";
-			} else if (tokenizedDate.countTokens() == 2) {
-				finalDateStr = determineMonth(currentToken) + "-";
-			} else { 
-				finalDateStr += currentToken.substring(2);
-			}
-		}
+		String finalDateStr = "";
+		finalDateStr += d + "-";
+		finalDateStr += determineMonth(m) + "-";
+		finalDateStr += y.substring(2);
+		
+		return finalDateStr;
 	}
+	
 	
 	
 	private String determineMonth(String m)
@@ -131,5 +139,8 @@ public class CS106A_DateCreator extends ConsoleProgram
 	}
 	
 	/** Instance Variables */
-	String finalDateStr;
+	//String finalDateStr;
+	String month;
+	String day;
+	String year;
 }
