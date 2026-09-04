@@ -24,7 +24,7 @@ public class CS106A_DateCreator extends ConsoleProgram
 		//tokenize the userinput
 		//println(send input to createDateString())
 		introduceApp();
-		//pause(3000);
+		pause(3000);
 		takeUserInput();
 	}
 	
@@ -82,7 +82,6 @@ public class CS106A_DateCreator extends ConsoleProgram
 		while (tokenizedStr.hasMoreTokens()){
 			
 			String currentToken = tokenizedStr.nextToken();
-			println("currenttoken = " + currentToken);
 			
 			try { 
 				Integer.parseInt(currentToken);
